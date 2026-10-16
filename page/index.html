@@ -18,13 +18,14 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             text-align: center;
             padding: 20px;
         }
 
         .container {
-            max-width: 500px;
+            max-width: 520px;
+            width: 100%;
             padding: 40px 30px;
             background: #1e293b;
             border-radius: 16px;
@@ -50,27 +51,43 @@
             font-size: 1rem;
             color: #94a3b8;
             line-height: 1.6;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
         }
 
         .divider {
             height: 1px;
             background-color: #334155;
-            margin: 20px 0;
+            margin: 24px 0;
         }
 
-        .contact {
-            font-size: 0.875rem;
-            color: #64748b;
+        .info-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 0.925rem;
+            color: #cbd5e1;
+            line-height: 1.6;
         }
 
-        .contact a {
-            color: #38bdf8;
+        .info-box strong {
+            color: #f8fafc;
+        }
+
+        .email-btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: #ffffff;
             text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
         }
 
-        .contact a:hover {
-            text-decoration: underline;
+        .email-btn:hover {
+            background-color: #1d4ed8;
         }
     </style>
 </head>
@@ -79,12 +96,15 @@
     <div class="container">
         <div class="error-code">404</div>
         <h1>Situs Ini Telah Ditutup</h1>
-        <p>Terima kasih atas kunjungan dan dukungan Anda selama ini. Saat ini layanan atau halaman situs sudah tidak lagi beroperasi secara permanen.</p>
+        <p>Terima kasih atas kunjungan dan dukungan Anda selama ini. Saat ini situs sudah tidak lagi beroperasi secara permanen.</p>
         
         <div class="divider"></div>
         
-        <div class="contact">
-            Jika ada keperluan mendesak, silakan hubungi <a href="mailto:emailanda@domain.com">emailanda@domain.com</a>
+        <div class="info-box">
+            Ingin bertanya atau meminta link unduhan <strong>TetoOS (Windows Mod)</strong>? Silakan hubungi langsung melalui email:<br>
+            <a href="mailto:admin@moedev.eu.org?subject=Tanya%20Link%20TetoOS%20Windows%20Mod" class="email-btn">
+                ✉️ admin@moedev.eu.org
+            </a>
         </div>
     </div>
 
