@@ -1,810 +1,92 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nookleaf & tetoOS [SYSTEM TERMINATED]</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-
+    <title>404 - Situs Telah Ditutup</title>
     <style>
-        /* === DARK MODE (DEFAULT - HIJAU NOOKLEAF) === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #05100a;
-            background-image: radial-gradient(circle at 80% -10%, #114226 0%, #05100a 60%),
-                              radial-gradient(circle at 10% 90%, #0a2617 0%, transparent 50%);
-            color: #e2e8f0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            overflow-y: auto;
-            transition: background-color 0.8s ease, background-image 0.8s ease, color 0.5s;
-        }
-
-        /* === TRANSISI SEWAKTU MASUK KE BERANDA TETO OS (RED) === */
-        body.teto-theme {
-            background-color: #0a0505;
-            background-image: radial-gradient(circle at 80% -10%, #421111 0%, #0a0505 60%),
-                              radial-gradient(circle at 10% 90%, #260a0a 0%, transparent 50%);
-        }
-
-        /* === TRANSISI SEWAKTU MASUK KE BERANDA TETO OS 11 (YELLOW/BLACK) === */
-        body.teto11-theme {
-            background-color: #050505;
-            background-image: none;
-        }
-        
-        body.teto11-theme .navbar {
-            background: rgba(5, 5, 5, 0.6);
-            border-bottom: 1px solid rgba(234, 179, 8, 0.2);
-        }
-
-        /* === TRANSISI SEWAKTU MASUK KE BERANDA TETO OS ZENTH (BLUE / FEDORA) === */
-        body.zenth-theme {
-            background-color: #030712;
-            background-image: radial-gradient(circle at 80% -10%, #1e3a8a 0%, #030712 60%),
-                              radial-gradient(circle at 10% 90%, #0f172a 0%, transparent 50%);
-        }
-        
-        body.zenth-theme .navbar {
-            background: rgba(3, 7, 18, 0.7);
-            border-bottom: 1px solid rgba(59, 130, 246, 0.25);
-        }
-
-        body.zenth-theme .brand-highlight { color: #3b82f6; }
-        body.zenth-theme .nav-link:hover, body.zenth-theme .nav-link.active { color: #3b82f6 !important; }
-
-        body.teto11-theme #shared-bottom-sections,
-        body.teto-theme #shared-bottom-sections,
-        body.zenth-theme #shared-bottom-sections {
-            display: none !important;
-        }
-
-        #oobe-screen, #shutdown-screen {
-            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-            background-color: #030805;
-            background-image: radial-gradient(circle at 50% 50%, #0a2617 0%, #030805 100%);
-            z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            transition: opacity 1.5s ease-out, visibility 1.5s, background 0.5s;
-        }
-
-        #shutdown-screen { opacity: 0; visibility: hidden; text-align: center; padding: 0 20px; }
-
-        .oobe-logo { font-size: 3rem; font-weight: 800; color: #fff; margin-bottom: 20px; animation: pulse-glow 2s infinite alternate; }
-        .oobe-logo span { color: #10b981; }
-
-        @keyframes pulse-glow { from { text-shadow: 0 0 10px rgba(16, 185, 129, 0.2); } to { text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); } }
-
-        .blinking-text { color: #10b981; font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; animation: blinker 1.5s linear infinite; cursor: pointer; margin-top: 20px; }
-        @keyframes blinker { 50% { opacity: 0; } }
-
-        .loading-container { width: 300px; margin-top: 20px; display: none; flex-direction: column; align-items: center; }
-        .progress-bar-box { width: 100%; height: 8px; background: rgba(16, 185, 129, 0.1); border-radius: 10px; border: 1px solid rgba(16, 185, 129, 0.3); overflow: hidden; position: relative; }
-        .progress-bar-fill { height: 100%; width: 0%; background: #10b981; box-shadow: 0 0 10px #10b981; transition: width 0.1s linear; }
-        .loading-text { color: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-top: 10px; }
-
-        .navbar { padding: 1.5rem 5%; background: rgba(5, 16, 10, 0.4); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(16, 185, 129, 0.1); cursor: default; transition: background 0.3s, border-color 0.5s; }
-        body.teto-theme .navbar { border-bottom-color: rgba(239, 68, 68, 0.2); }
-
-        .navbar-brand { color: #fff; font-weight: 700; font-size: 1.4rem; cursor: pointer; }
-        .brand-highlight { color: #10b981; transition: color 0.5s; }
-        body.teto-theme .brand-highlight { color: #ef4444; }
-
-        .nav-link { color: #94a3b8; font-weight: 500; margin: 0 10px; transition: 0.3s; cursor: pointer; }
-        .nav-link:hover, .nav-link.active { color: #10b981 !important; }
-        body.teto-theme .nav-link:hover, body.teto-theme .nav-link.active { color: #ef4444 !important; }
-
-        .glass-dropdown { background: rgba(10, 25, 15, 0.85); backdrop-filter: blur(16px); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 16px; padding: 12px; box-shadow: 0 20px 40px rgba(0,0,0,0.6); min-width: 340px; margin-top: 20px !important; }
-        .glass-dropdown .dropdown-item { border-radius: 10px; padding: 14px 16px; transition: all 0.3s ease; background: transparent; margin-bottom: 5px; cursor: pointer; }
-        .glass-dropdown .dropdown-item:hover { background: rgba(16, 185, 129, 0.1); }
-
-        .project-icon-box { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px; font-size: 1.3rem; flex-shrink: 0; }
-        .icon-archleaf { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-        .icon-teto     { background: rgba(239, 68, 68, 0.15);  color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .icon-teto11   { background: rgba(234, 179, 8, 0.15);  color: #eab308; border: 1px solid rgba(234, 179, 8, 0.3); }
-        .icon-zenth    { background: rgba(59, 130, 246, 0.15); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
-
-        .dropdown-title { color: #fff; font-weight: 700; font-size: 1.05rem; margin-bottom: 3px; display: flex; align-items: center; gap: 8px; }
-        .dropdown-desc { color: #94a3b8; font-size: 0.85rem; margin: 0; }
-        .badge-comingsoon { background-color: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); font-size: 0.6rem; padding: 4px 8px; border-radius: 6px; }
-
-        .btn-primary-green { background-color: #10b981; color: #022c22; border: none; border-radius: 8px; padding: 12px 28px; font-weight: 700; transition: all 0.3s ease; }
-        .btn-primary-green:hover { background-color: #34d399; color: #022c22; transform: translateY(-2px); }
-        
-        .btn-lang-bright {
-            background-color: #ffffff !important;
-            color: #05100a !important;
-            font-weight: 700 !important;
-            border: 1px solid #ffffff !important;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-        }
-
-        /* === TETO OS RED THEME === */
-        .status-badge-red { background: rgba(239, 68, 68, 0.1) !important; color: #f87171 !important; border: 1px solid rgba(239, 68, 68, 0.2) !important; display: inline-flex; align-items: center; padding: 8px 18px; border-radius: 30px; font-size: 0.9rem; font-weight: 600; margin-bottom: 25px; }
-        .status-badge-red .dot { width: 8px; height: 8px; background-color: #f87171 !important; border-radius: 50%; margin-right: 10px; box-shadow: 0 0 10px #f87171 !important; }
-        .text-gradient-red { background: linear-gradient(135deg, #f87171 0%, #dc2626 100%) !important; -webkit-background-clip: text !important; -webkit-text-fill-color: transparent !important; }
-        .btn-primary-red { background-color: #ef4444; color: #fff; border: none; border-radius: 8px; padding: 12px 28px; font-weight: 700; }
-        .btn-cbt { background-color: #fbbf24; color: #78350f; border: none; border-radius: 8px; padding: 10px 24px; font-weight: 700; }
-
-        .glass-card-red { border: 1px solid rgba(239, 68, 68, 0.2) !important; padding: 20px; }
-        .glass-card-red h4 { color: #ef4444 !important; font-weight: 700; font-size: 1.2rem; margin-bottom: 8px; }
-        .teto-mascot { max-height: 80vh; filter: drop-shadow(0 0 25px rgba(239, 68, 68, 0.2)); object-fit: contain; }
-
-        /* === HERO LAYOUT === */
-        .hero-wrapper { min-height: 100vh; display: flex; align-items: center; padding-top: 100px; padding-bottom: 60px; }
-        .main-title { font-size: 4rem; font-weight: 800; line-height: 1.15; color: #ffffff; margin-bottom: 25px; }
-        .text-gradient { background: linear-gradient(135deg, #34d399 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-desc { color: #94a3b8; font-size: 1.15rem; line-height: 1.7; margin-bottom: 40px; max-width: 90%; }
-        .glass-card { background: rgba(10, 25, 15, 0.6); backdrop-filter: blur(15px); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 16px; position: relative; overflow: hidden; padding: 30px; }
-        .system-font { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; line-height: 1.8; color: #cbd5e1; }
-        .system-label { color: #64748b; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; display: block; }
-
-        /* === CORRUPTED DEVELOPER CARDS (FOTO HILANG & NAMA HANCUR) === */
-        .dev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .dev-card-corrupt {
-            background: rgba(20, 5, 5, 0.7);
-            border: 1px solid rgba(239, 68, 68, 0.4);
-            border-radius: 16px;
-            padding: 30px;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 8px 30px rgba(255, 0, 0, 0.15);
-        }
-        .dev-img-placeholder {
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 20px;
-            border-radius: 50%;
-            background: #000;
-            border: 2px dashed #ef4444;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            color: #ef4444;
-            font-size: 0.85rem;
-            animation: glitchBoxFlicker 0.4s infinite;
-        }
-        @keyframes glitchBoxFlicker {
-            0%, 100% { border-color: #ef4444; color: #ef4444; box-shadow: 0 0 5px rgba(239,68,68,0.5); }
-            50% { border-color: #000; color: #555; box-shadow: none; }
-        }
-        .corrupted-name {
-            font-family: 'JetBrains Mono', monospace;
-            color: #f87171;
-            font-weight: 700;
-            font-size: 1.15rem;
-            letter-spacing: 1px;
-            text-shadow: 2px 2px #000;
-        }
-
-        /* === BRUTAL GLITCH & TAKEDOWN JUMPSCARE ANIMATION === */
-        @keyframes screenShake {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            10% { transform: translate(-20px, 14px) rotate(-2deg); }
-            20% { transform: translate(22px, -18px) rotate(2deg); }
-            30% { transform: translate(-24px, -10px) rotate(-1.5deg); }
-            40% { transform: translate(18px, 20px) rotate(2.5deg); }
-            50% { transform: translate(-15px, 12px) rotate(-2deg); }
-            60% { transform: translate(22px, 14px) rotate(1.5deg); }
-            70% { transform: translate(-18px, -18px) rotate(-2deg); }
-            80% { transform: translate(16px, -10px) rotate(1.5deg); }
-            90% { transform: translate(-12px, 16px) rotate(-1deg); }
-            100% { transform: translate(0, 0) rotate(0deg); }
-        }
-
-        @keyframes glitchFlicker {
-            0% { opacity: 0.9; filter: invert(0) hue-rotate(0deg); }
-            15% { opacity: 0.2; filter: invert(1) hue-rotate(90deg); }
-            30% { opacity: 1; filter: invert(0) hue-rotate(180deg); }
-            45% { opacity: 0.1; filter: invert(1) hue-rotate(270deg); }
-            60% { opacity: 0.8; filter: invert(0) hue-rotate(0deg); }
-            75% { opacity: 0.3; filter: invert(1) contrast(300%); }
-            90% { opacity: 1; filter: invert(0) contrast(150%); }
-            100% { opacity: 0.95; filter: none; }
-        }
-
-        body.glitch-active {
-            animation: screenShake 0.1s infinite, glitchFlicker 0.15s infinite !important;
-            overflow: hidden !important;
-            background: #180000 !important;
-        }
-
-        #takedownGlitchOverlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
+            align-items: center;
             height: 100vh;
-            background: rgba(12, 0, 0, 0.98);
-            z-index: 9999999;
-            color: #ff2222;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
             text-align: center;
-            padding: 25px;
-            font-family: 'JetBrains Mono', monospace;
-            backdrop-filter: blur(20px);
+            padding: 20px;
         }
 
-        .glitch-text-giant {
-            font-size: clamp(2.2rem, 6vw, 4.5rem);
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            text-shadow: 4px 4px 0px #00ffff, -4px -4px 0px #ff0055;
-            animation: glitchTextJump 0.18s infinite;
+        .container {
+            max-width: 500px;
+            padding: 40px 30px;
+            background: #1e293b;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid #334155;
         }
 
-        @keyframes glitchTextJump {
-            0% { transform: translate(0); text-shadow: 3px 3px 0 #00ffff, -3px -3px 0 #ff0055; }
-            25% { transform: translate(-5px, 4px); text-shadow: -3px 3px 0 #00ffff, 3px -3px 0 #ff0055; }
-            50% { transform: translate(5px, -4px); text-shadow: 3px -3px 0 #00ffff, -3px 3px 0 #ff0055; }
-            75% { transform: translate(-4px, -3px); text-shadow: -3px -3px 0 #00ffff, 3px 3px 0 #ff0055; }
-            100% { transform: translate(0); }
-        }
-
-        .takedown-box {
-            max-width: 820px;
-            background: rgba(35, 0, 0, 0.9);
-            border: 2px solid #ff2222;
-            box-shadow: 0 0 60px rgba(255, 0, 0, 0.7), inset 0 0 25px rgba(255, 0, 0, 0.5);
-            padding: 30px;
-            border-radius: 12px;
-            margin-top: 25px;
-            color: #fca5a5;
-            line-height: 1.7;
-        }
-
-        .btn-new-portal {
-            background: #22c55e;
-            color: #022c22;
+        .error-code {
+            font-size: 5rem;
             font-weight: 800;
-            padding: 15px 34px;
-            font-size: 1.2rem;
-            border-radius: 8px;
+            color: #ef4444;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: #e2e8f0;
+        }
+
+        p {
+            font-size: 1rem;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: #334155;
+            margin: 20px 0;
+        }
+
+        .contact {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .contact a {
+            color: #38bdf8;
             text-decoration: none;
-            display: inline-block;
-            margin-top: 25px;
-            box-shadow: 0 0 30px rgba(34, 197, 94, 0.7);
-            transition: all 0.2s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .btn-new-portal:hover {
-            background: #16a34a;
-            color: #ffffff;
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(34, 197, 94, 1);
         }
 
-        #rickroll-container { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 99999999; background: #000; }
-        #rickroll-video { width: 100%; height: 100%; object-fit: cover; }
-
-        .footer-nookleaf { padding: 60px 5% 30px; border-top: 1px solid rgba(16, 185, 129, 0.1); background: #030805; }
-        #music-toggle { position: fixed; bottom: 20px; right: 20px; background-color: transparent; cursor: pointer; user-select: none; z-index: 1000; }
+        .contact a:hover {
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
 
-    <!-- RICKROLL FULLSCREEN PLAYER -->
-    <div id="rickroll-container">
-        <video id="rickroll-video" src="" loop preload="auto"></video>
-    </div>
-
-    <!-- TAKEDOWN & CRITICAL GLITCH JUMPSCARE OVERLAY -->
-    <div id="takedownGlitchOverlay">
-        <div style="font-size: 4.5rem; margin-bottom: 10px;">⚠️ ☠️ ⚠️</div>
-        <div class="glitch-text-giant">SERVER TERMINATED / TAKEDOWN</div>
-        <div class="takedown-box">
-            <h4 class="fw-bold text-danger mb-3" style="letter-spacing: 1px;">🚨 PERINGATAN RESMI: WEBSITE TELAH DITUTUP 🚨</h4>
-            <p class="mb-3" style="font-size: 1.05rem;">
-                Web Nookleaf lama ini telah <strong>Kena Takedown & Resmi di-Shutdown</strong> secara sepihak!
-            </p>
-            <p class="mb-3 text-light">
-                Penutupan ini terpaksa dilakukan karena <strong>situs ini terus-menerus di-teror oleh orang yang tidak bertanggung jawab (Kasus Ronald)</strong>, sehingga seluruh sistem lama dan data developer dinonaktifkan permanen demi keselamatan bersama.
-            </p>
-            <div style="background: rgba(0,0,0,0.7); padding: 15px; border-left: 4px solid #ef4444; text-align: left; margin: 15px 0;">
-                <span class="text-white fw-bold">> STATUS:</span> <span class="text-danger fw-bold">TERMINATED & MIGRATED</span><br>
-                <!-- TEKS LINK MENTAH TELAH DISEMBUNYIKAN / DISAMARKAN SEBAGAI STATUS ENKRIPSI -->
-                <span class="text-white fw-bold">> TARGET DOMAIN:</span> <span class="text-warning">[ENCRYPTED / SECURED REDIRECT]</span><br>
-                <span class="text-white fw-bold">> NOTICE:</span> <span class="text-danger">Seluruh data lama telah terkunci / corrupt.</span>
-            </div>
-            <p class="mb-0 text-white-50 small">
-                Silakan beralih ke portal aman baru melalui tautan terenkripsi di bawah ini:
-            </p>
-            <!-- TOMBOL DIRECT LINK PORTAL BARU SFL TANPA NAMA MOEDEV -->
-            <a href="https://sfl.gl/E7mL31C" target="_blank" class="btn-new-portal">
-                👉 Access New Secure Official Portal 🌐
-            </a>
-        </div>
-        <button class="btn btn-sm btn-outline-secondary mt-4" onclick="stopGlitchMode()" style="font-size: 0.8rem; border-color: #555; color: #888;">
-            [ Dismiss Glitch Screen ]
-        </button>
-    </div>
-
-    <audio id="startup-audio" src="/aud/Startup.wav" preload="auto"></audio>
-    <audio id="shutdown-audio" src="/aud/Shutdown.wav" preload="auto"></audio>
-    <audio id="bg-music" src="/aud/bgmain.mp3" loop></audio>
-    <div id="music-toggle" onclick="toggleMusic(true)">⏸️</div>
-
-    <!-- OOBE BOOT SCREEN -->
-    <div id="oobe-screen">
-        <div class="oobe-logo" data-i18n="oobe_welcome">🌿 Welcome to Nook<span>leaf</span></div>
-        <div class="system-font mb-2 text-danger">[CRITICAL BREACH DETECTED]</div>
-        <div id="interact-prompt" class="blinking-text" data-i18n="oobe_prompt">> PRESS ANY KEY OR CLICK TO INITIALIZE...</div>
-        <div id="loading-container" class="loading-container">
-            <div class="progress-bar-box">
-                <div id="progress-fill" class="progress-bar-fill"></div>
-            </div>
-            <div id="loading-status" class="loading-text">Loading Kernel Modules [0%]</div>
+    <div class="container">
+        <div class="error-code">404</div>
+        <h1>Situs Ini Telah Ditutup</h1>
+        <p>Terima kasih atas kunjungan dan dukungan Anda selama ini. Saat ini layanan atau halaman situs sudah tidak lagi beroperasi secara permanen.</p>
+        
+        <div class="divider"></div>
+        
+        <div class="contact">
+            Jika ada keperluan mendesak, silakan hubungi <a href="mailto:emailanda@domain.com">emailanda@domain.com</a>
         </div>
     </div>
 
-    <!-- OOBE SHUTDOWN SCREEN -->
-    <div id="shutdown-screen">
-        <div class="oobe-logo text-danger">⚠️ SYSTEM TERMINATED</div>
-        <div class="system-font mb-4" style="max-width: 650px; font-size: 1.05rem;">
-            <div style="color: #ef4444; margin-bottom: 15px; font-weight: bold;">Shutting down permanently...</div>
-            <p>Domain ini telah di-takedown akibat teror oleh orang tak bertanggung jawab (Ronald).</p>
-            <div class="d-flex justify-content-center gap-3 mt-4">
-                <button class="btn btn-danger fw-bold px-4 py-2" onclick="triggerTakedownGlitch()">EXIT & VIEW SHUTDOWN REPORT 🚨</button>
-                <a href="https://sfl.gl/E7mL31C" target="_blank" class="btn btn-success fw-bold px-4 py-2">NEW SECURE SITE 🌐</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- NAVBAR (SEMUA TOMBOL ATAS MEMICU GLITCH SHUTDOWN) -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container-fluid">
-            <a class="navbar-brand" onclick="toggleView('home')">🌿 Nook<span class="brand-highlight">leaf</span> <span class="badge bg-danger ms-1" style="font-size: 0.65rem;">TAKEDOWN</span></a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="filter: invert(1);"><span class="navbar-toggler-icon"></span></button>
-            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
-                <ul class="navbar-nav align-items-center">
-                    <li class="nav-item"><a class="nav-link active" onclick="toggleView('home')">Overview</a></li>
-                    <li class="nav-item"><a class="nav-link" style="cursor:pointer;" onclick="toggleView('news')">News</a></li>
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="navbarProjects" role="button" data-bs-toggle="dropdown" aria-expanded="false">Projects</a>
-                        <ul class="dropdown-menu glass-dropdown" aria-labelledby="navbarProjects">
-                            <li><a class="dropdown-item d-flex align-items-center rickroll-trigger" href="#"><div class="project-icon-box icon-archleaf">🌸</div><div><div class="dropdown-title">Hana Chan Mascot <span class="badge badge-comingsoon">COMING SOON</span></div><p class="dropdown-desc">Mascot in development</p></div></a></li>
-
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="toggleView('zenth'); return false;">
-                                    <div class="project-icon-box icon-zenth">🐧</div>
-                                    <div>
-                                        <div class="dropdown-title">tetoOS Zenth <span class="badge ms-2" style="background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); font-size: 0.65rem;">COMING SOON</span></div>
-                                        <p class="dropdown-desc">Linux (Fedora Base) • In Progress</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center" href="#" onclick="toggleView('teto11'); return false;">
-                                    <div class="project-icon-box icon-teto11">⚡</div>
-                                    <div>
-                                        <div class="dropdown-title">tetoOS 11 <span class="badge bg-warning text-dark ms-2" style="font-size: 0.65rem;">SOON</span></div>
-                                        <p class="dropdown-desc">Next Generation Experience</p>
-                                    </div>
-                                </a>
-                            </li>
-
-                            <li>
-                                <a class="dropdown-item d-flex align-items-center" onclick="toggleView('teto')">
-                                    <div class="project-icon-box icon-teto">🥖</div>
-                                    <div>
-                                        <div class="dropdown-title">tetoOS 10 <span class="badge badge-comingsoon">IN PROGRESS</span></div>
-                                        <p class="dropdown-desc">Target Release: 2027 • Final in Progress</p>
-                                    </div>
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <!-- TOMBOL ATAS DOCS -> GLITCH -->
-                    <li class="nav-item">
-                        <a class="nav-link text-warning" href="javascript:void(0)" onclick="triggerTakedownGlitch()">Docs ⚠️</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="javascript:void(0)" onclick="triggerTakedownGlitch()">Credits</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="javascript:void(0)" onclick="triggerTakedownGlitch()">Community</a>
-                    </li>
-
-                    <!-- TOMBOL EXIT / SHUTDOWN DARURAT -->
-                    <li class="nav-item ms-lg-2">
-                        <button class="btn btn-sm btn-danger fw-bold px-3 py-1 text-white" onclick="triggerTakedownGlitch()">
-                            ⚠️ EXIT / SHUTDOWN
-                        </button>
-                    </li>
-                </ul>
-            </div>
-            
-            <!-- DESKTOP NAVBAR CONTROLS (DONASI & CHAT MEMICU GLITCH) -->
-            <div class="d-flex gap-2 d-none d-lg-flex align-items-center">
-                <!-- TOMBOL CHAT -> GLITCH -->
-                <button class="btn btn-outline-danger btn-sm" onclick="triggerTakedownGlitch()">TetoYapping Chat ⚠️</button>
-                <!-- TOMBOL DONASI -> GLITCH -->
-                <button class="btn btn-danger btn-sm fw-bold" onclick="triggerTakedownGlitch()">Top-up & Support ☕</button>
-                
-                <a href="https://sfl.gl/E7mL31C" target="_blank" class="btn btn-success btn-sm fw-bold">🌐 New Official Portal</a>
-                
-                <div class="dropdown">
-                    <button class="btn btn-lang-bright dropdown-toggle d-flex align-items-center justify-content-center" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="padding: 6px 14px; border-radius: 8px;">
-                        🌐 🇺🇸 EN
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end glass-dropdown" aria-labelledby="langDropdown" style="min-width: 150px; margin-top: 10px !important;">
-                        <li><a class="dropdown-item" href="#" onclick="setLanguage('en'); return false;">🇺🇸 English (US)</a></li>
-                        <li><a class="dropdown-item" href="#" onclick="setLanguage('id'); return false;">🇮🇩 Indonesia</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- GLOBAL NOTICES -->
-    <div class="container" style="padding-top: 100px; padding-bottom: 0px;">
-        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center mb-0" role="alert" style="border-radius: 12px; background: rgba(220, 38, 38, 0.2); border: 1px solid #ef4444; color: #fca5a5;">
-            <div style="font-size: 1.8rem; margin-right: 15px;">🚨</div>
-            <div style="font-size: 0.95rem;">
-                <strong>NOTICE:</strong> Situs ini resmi ditutup akibat teror terus-menerus oleh pihak tak bertanggung jawab (Kasus Ronald). Sistem telah dimigrasikan: 
-                <a href="https://sfl.gl/E7mL31C" target="_blank" class="text-white fw-bold text-decoration-underline ms-1">Buka New Secure Portal &rarr;</a>
-            </div>
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="filter: invert(1);"></button>
-        </div>
-    </div>
-
-    <!-- WRAPPER BERANDA UTAMA (HOME) -->
-    <div id="home-view">
-        <div class="hero-wrapper container">
-            <div class="row align-items-center w-100 m-0">
-                <div class="col-lg-6 mb-5 mb-lg-0">
-                    <div class="status-badge bg-danger bg-opacity-25 text-danger border-danger"><span class="dot bg-danger"></span> Nookleaf Projects [CLOSED]</div>
-                    <h1 class="main-title">Redefining your<br><span class="text-gradient">Desktop Experience.</span></h1>
-                    <p class="hero-desc">Operating System modification development center. Situs ini resmi ditutup akibat teror. Semua berkas unduhan lama telah dialihkan.</p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <button type="button" class="btn btn-primary-green" onclick="toggleView('teto')">Explore tetoOS 10 (2027)</button>
-                        <!-- DOWNLOAD JADI RICKROLL -->
-                        <button type="button" class="btn btn-danger rickroll-trigger">Download Build (Archived) 📦</button>
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="row gap-4 justify-content-end">
-                        <div class="col-12 col-md-10">
-                            <div class="glass-card">
-                                <span class="system-label">Project Status</span>
-                                <div class="d-flex justify-content-between align-items-center mb-3"><h3 class="m-0 fw-bold" style="color: #fff;">tetoOS 11</h3><span class="badge bg-danger">SUSPENDED</span></div>
-                                <div class="system-font mb-4"><span style="color: #ef4444;">></span> System breached by malicious terror campaign.<br><span style="color: #ef4444;">></span> Modder offline.<br><span style="color: #ef4444;">></span> Data: [PURGED]<br></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- WRAPPER NEWS VIEW -->
-    <div id="news-view" style="display: none;">
-        <section class="news-header container" style="padding: 100px 0 40px; text-align: left;">
-            <h1 class="news-title" style="font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 10px;">Nookleaf <span class="text-danger">Newswire [TERMINATED]</span></h1>
-            <p class="news-subtitle" style="font-size: 1.1rem; color: #94a3b8;">Pengumuman migrasi dan penutupan domain akibat serangan teror.</p>
-        </section>
-        <section class="container mb-5">
-            <div class="p-4 rounded border border-danger bg-dark bg-opacity-75">
-                <h4 class="text-danger fw-bold">⚠️ CRITICAL DISPATCH: DOMAIN RELOCATION</h4>
-                <p class="text-light mb-3">Seluruh layanan unduhan tetoOS dan Nookleaf resmi dihentikan dari domain ini. Silakan akses domain baru:</p>
-                <a href="https://sfl.gl/E7mL31C" target="_blank" class="btn btn-success fw-bold">Access New Secure Portal &rarr;</a>
-            </div>
-        </section>
-    </div>
-
-    <!-- WRAPPER BERANDA TETO OS -->
-    <div id="teto-view" style="display: none;">
-        <div class="hero-wrapper container">
-            <div class="row align-items-center w-100 m-0">
-                <div class="col-lg-5 mb-4 mb-lg-0">
-                    <div class="status-badge-red"><span class="dot"></span> Target Release: 2027 • In Final Tuning</div>
-                    <h1 class="main-title text-gradient-red">tetoOS 10</h1>
-                    <p class="hero-desc">Built on Windows 10 Enterprise LTSC IoT. Semua link download lama dialihkan.</p>
-                    <div class="d-flex flex-wrap gap-3">
-                        <a href="#" class="btn btn-primary-red rickroll-trigger">Download EA Maret / Editions 📦</a>
-                        <button type="button" class="btn btn-cbt" onclick="triggerTakedownGlitch()">Roadmap Rilis 2027 🔒</button>
-                    </div>
-                </div>
-                <div class="col-lg-3 d-flex justify-content-center align-items-end">
-                    <img src="https://files.catbox.moe/6lal91.png" alt="Kasane Teto" class="img-fluid teto-mascot">
-                </div>
-                <div class="col-lg-4">
-                    <div class="glass-card glass-card-red mb-4">
-                        <h4>Blazing Lightweight</h4>
-                        <p class="system-font m-0">Only essentials remain. Pure speed.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- WRAPPER TETO OS 11 -->
-    <div id="teto11-view" style="display: none; min-height: 100vh; align-items: center; justify-content: center; position: relative;">
-        <div class="text-center p-4">
-            <h1 class="main-title text-warning">tetoOS 11</h1>
-            <p class="text-secondary">Project Suspended Due To Server Attacks.</p>
-            <button class="btn btn-danger mt-3" onclick="triggerTakedownGlitch()">View Breach Report</button>
-        </div>
-    </div>
-
-    <!-- WRAPPER TETO OS ZENTH -->
-    <div id="zenth-view" style="display: none; min-height: 100vh; align-items: center; justify-content: center; position: relative;">
-        <div class="text-center p-4">
-            <h1 class="main-title text-primary">tetoOS Zenth</h1>
-            <p class="text-secondary">Linux (Fedora Base) - Core System Frozen.</p>
-            <button class="btn btn-danger mt-3" onclick="triggerTakedownGlitch()">View Breach Report</button>
-        </div>
-    </div>
-
-    <!-- SHARED BOTTOM SECTIONS -->
-    <div id="shared-bottom-sections">
-
-        <!-- ==============================================================
-             DEVELOPER CREDITS SECTION: FOTO HILANG & NAMA DI-CORRUPT/HANCUR
-             ============================================================== -->
-        <div style="padding: 80px 5%; background: rgba(0,0,0,0.5); border-top: 1px solid rgba(239, 68, 68, 0.3); border-bottom: 1px solid rgba(239, 68, 68, 0.3);">
-            <div class="container">
-                <div style="text-align: center; margin-bottom: 60px;">
-                    <h2 class="section-title text-danger">⚠️ [DEVELOPER DIRECTORY PURGED]</h2>
-                    <p class="section-subtitle text-danger" style="font-family: 'JetBrains Mono', monospace;">
-                        STATUS: ALL DEVELOPER PROFILES & VISUAL ASSETS EXPUNGED DUE TO REPEATED HARASSMENT (RONALD INCIDENT)
-                    </p>
-                </div>
-                <div class="dev-grid">
-                    <!-- DEV 1: Vincent -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">V̷i̷n̷c̷e̷n̷t̷ [404]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: DISCONNECTED</p>
-                        <p class="text-secondary small">Data pengembang dihapus dari server publik demi keamanan.</p>
-                    </div>
-
-                    <!-- DEV 2: just-shadyumbrella -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">s̶h̶a̶d̶y̶u̶m̶b̶r̶e̶l̶l̶a̶ [NULL]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: COMPROMISED</p>
-                        <p class="text-secondary small">Repository modifikasi di-freeze permanen.</p>
-                    </div>
-
-                    <!-- DEV 3: Hirolizia -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">H̵i̵r̵o̵l̵i̵z̵i̵a̵ [CORRUPT]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: CORRUPTED</p>
-                        <p class="text-secondary small">Seluruh rancangan antarmuka dan aset ditarik dari server.</p>
-                    </div>
-
-                    <!-- DEV 4: Holymagi -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">H̶o̶l̶y̶m̶a̶g̶i̶ [PURGED]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: TERMINATED</p>
-                        <p class="text-secondary small">Modul kernel ditiadakan dari repositori publik ini.</p>
-                    </div>
-
-                    <!-- DEV 5: Dwika -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">D̶w̶i̶k̶a̶ [REDACTED]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: REDACTED</p>
-                        <p class="text-secondary small">Aset ilustrasi dan logo resmi diamankan ke portal baru.</p>
-                    </div>
-
-                    <!-- DEV 6: AES -->
-                    <div class="dev-card-corrupt">
-                        <div class="dev-img-placeholder">[IMAGE_PURGED]</div>
-                        <div class="corrupted-name">A̵E̵S̵™̵ [OFFLINE]</div>
-                        <p class="text-danger small font-monospace mt-2">STATUS: UNREACHABLE</p>
-                        <p class="text-secondary small">Koleksi tema visual dan wallpaper tidak lagi di-hosting di sini.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="footer-nookleaf">
-            <div class="container text-center">
-                <h5 class="text-danger fw-bold mb-3">🌿 NOOKLEAF INFRASTRUCTURE [SHUTDOWN]</h5>
-                <p class="text-secondary small mb-4">
-                    Seluruh ekosistem telah dipindahkan demi keselamatan proyek dari serangan teror.<br>
-                    Akses situs baru kami yang aman melalui tautan resmi:
-                </p>
-                <a href="https://sfl.gl/E7mL31C" target="_blank" class="btn btn-outline-success fw-bold px-4 py-2">
-                    🌐 Open New Official Portal
-                </a>
-                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25 text-muted small">
-                    © 2026 Nookleaf Project • Domain status: TERMINATED
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- JAVASCRIPT LOGIC -->
-    <script>
-        // ==============================================================
-        // GLITCH BRUTAL & JUMPSCARE AUDIO SYNTHESIZER
-        // ==============================================================
-        let glitchAudioCtx = null;
-        function playGlitchStaticNoise() {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                glitchAudioCtx = new AudioCtx();
-                
-                const bufferSize = glitchAudioCtx.sampleRate * 2.8;
-                const buffer = glitchAudioCtx.createBuffer(1, bufferSize, glitchAudioCtx.sampleRate);
-                const output = buffer.getChannelData(0);
-                for (let i = 0; i < bufferSize; i++) {
-                    output[i] = (Math.random() * 2 - 1) * 0.5;
-                }
-
-                const whiteNoise = glitchAudioCtx.createBufferSource();
-                whiteNoise.buffer = buffer;
-
-                const filter = glitchAudioCtx.createBiquadFilter();
-                filter.type = 'bandpass';
-                filter.frequency.setValueAtTime(850, glitchAudioCtx.currentTime);
-                filter.Q.setValueAtTime(12, glitchAudioCtx.currentTime);
-
-                whiteNoise.connect(filter);
-                filter.connect(glitchAudioCtx.destination);
-                whiteNoise.start();
-            } catch (err) {
-                console.log("Audio static err", err);
-            }
-        }
-
-        function triggerTakedownGlitch() {
-            const bgMusic = document.getElementById('bg-music');
-            if (bgMusic) bgMusic.pause();
-
-            // Aktifkan getar brutal di layar (jumpscare glitch)
-            document.body.classList.add('glitch-active');
-            playGlitchStaticNoise();
-
-            const overlay = document.getElementById('takedownGlitchOverlay');
-            overlay.style.display = 'flex';
-
-            setTimeout(() => {
-                document.body.classList.remove('glitch-active');
-            }, 2600);
-        }
-
-        function stopGlitchMode() {
-            document.body.classList.remove('glitch-active');
-            document.getElementById('takedownGlitchOverlay').style.display = 'none';
-        }
-
-        // ==============================================================
-        // BUKA PROJECT TERUS-MENERUS AKAN MENYEBABKAN GLITCH (MEMORY LEAK TROLL)
-        // ==============================================================
-        let projectSwitchCount = 0;
-
-        function toggleView(viewName) {
-            if (viewName !== 'home') {
-                projectSwitchCount++;
-                if (projectSwitchCount >= 3) {
-                    projectSwitchCount = 0;
-                    triggerTakedownGlitch();
-                    return;
-                }
-            }
-
-            const body = document.body;
-            document.getElementById('home-view').style.display = 'none';
-            document.getElementById('teto-view').style.display = 'none';
-            const newsView = document.getElementById('news-view');
-            if (newsView) newsView.style.display = 'none';
-            const teto11View = document.getElementById('teto11-view');
-            if (teto11View) teto11View.style.display = 'none';
-            const zenthView = document.getElementById('zenth-view');
-            if (zenthView) zenthView.style.display = 'none';
-
-            body.classList.remove('teto-theme');
-            body.classList.remove('teto11-theme');
-            body.classList.remove('zenth-theme');
-
-            if (viewName === 'home') {
-                document.getElementById('home-view').style.display = 'block';
-            } else if (viewName === 'teto') {
-                document.getElementById('teto-view').style.display = 'block'; 
-                body.classList.add('teto-theme');
-            } else if (viewName === 'news') {
-                if (newsView) newsView.style.display = 'block';
-            } else if (viewName === 'teto11') {
-                if (teto11View) teto11View.style.display = 'flex';
-                body.classList.add('teto11-theme');
-            } else if (viewName === 'zenth') {
-                if (zenthView) zenthView.style.display = 'flex';
-                body.classList.add('zenth-theme');
-            }
-
-            window.scrollTo(0, 0);
-        }
-
-        // ==============================================================
-        // RICKROLL TROLL FULLSCREEN (SEMUA LINK DOWNLOAD)
-        // ==============================================================
-        const rickrollContainer = document.getElementById('rickroll-container');
-        const rickrollVideo = document.getElementById('rickroll-video');
-
-        function triggerRickrollVideo() {
-            const bgMusic = document.getElementById('bg-music');
-            if (bgMusic) bgMusic.pause();
-
-            rickrollVideo.src = "https://files.catbox.moe/ww2p45.mp4";
-            rickrollContainer.style.display = 'block';
-
-            if (rickrollContainer.requestFullscreen) {
-                rickrollContainer.requestFullscreen();
-            } else if (rickrollContainer.webkitRequestFullscreen) {
-                rickrollContainer.webkitRequestFullscreen();
-            }
-            rickrollVideo.play().catch(err => console.log("Gagal rickroll:", err));
-        }
-
-        document.querySelectorAll('.rickroll-trigger').forEach(trigger => {
-            trigger.addEventListener('click', function(e) {
-                e.preventDefault();
-                triggerRickrollVideo();
-            });
-        });
-
-        // ==============================================================
-        // OOBE BOOT SEQUENCE
-        // ==============================================================
-        let isBooting = false;
-        function startBootSequence() {
-            if (isBooting) return;
-            isBooting = true;
-            document.getElementById('interact-prompt').style.display = 'none';
-            document.getElementById('loading-container').style.display = 'flex';
-            let progress = 0;
-            const progressFill = document.getElementById('progress-fill'), statusText = document.getElementById('loading-status');
-            const loadingInterval = setInterval(() => {
-                progress += Math.floor(Math.random() * 10) + 2;
-                if (progress >= 100) {
-                    progress = 100; clearInterval(loadingInterval);
-                    statusText.innerHTML = "BREACH VERIFIED [100%]"; statusText.style.color = "#ef4444";
-                    var bootAudio = document.getElementById('startup-audio'); bootAudio.volume = 1.0; bootAudio.play().catch(err => console.log(err));
-                    setTimeout(() => { var bgMusic = document.getElementById('bg-music'); bgMusic.volume = 0.3; bgMusic.play().catch(e => console.log(e)); }, 5000);
-                    setTimeout(() => { var oobeScreen = document.getElementById('oobe-screen'); oobeScreen.style.opacity = '0'; setTimeout(function() { oobeScreen.style.visibility = 'hidden'; document.body.style.overflowY = 'auto'; }, 1500); }, 500);
-                } else { statusText.innerHTML = `Loading Corrupted Kernel [${progress}%]`; }
-                progressFill.style.width = progress + '%';
-            }, 150);
-        }
-        document.body.addEventListener('click', startBootSequence, { once: true });
-        document.body.addEventListener('keydown', startBootSequence, { once: true });
-
-        // MUSIC TOGGLE
-        function toggleMusic(set) {
-          const musicToggle = document.getElementById('music-toggle');
-          let isPaused = localStorage.getItem('musicPaused') === 'true';
-
-          if (set === true) {
-            isPaused = !isPaused;
-            localStorage.setItem('musicPaused', isPaused);
-          }
-
-          const bgMusic = document.getElementById('bg-music');
-          if (isPaused) {
-            bgMusic.pause();
-            if (musicToggle) musicToggle.textContent = '▶️';
-          } else {
-            bgMusic.play().catch(err => console.log("Autoplay blocked:", err));
-            if (musicToggle) musicToggle.textContent = '⏸️';
-          }
-        }
-    </script>
 </body>
 </html>
